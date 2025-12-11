@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alysa's Magical Kawaii Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Fredoka+One&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fdf6ff;
+      --card: #fff0ff;
+      --accent1: #ffb7e7;
+      --accent2: #c9b8ff;
+      --accent3: #ffe1f7;
+      --text: #444;
+      --border: #e6c4ff;
+    }
+
+    body.dark {
+      --bg: #2d2436;
+      --card: #3c2c4e;
+      --accent1: #e09bff;
+      --accent2: #ff8ed6;
+      --accent3: #5a3b72;
+      --text: #faeaff;
+      --border: #8b67a8;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: 0.4s;
+      overflow-x: hidden;
+    }
+
+    /* 🌸 Magical Cursor */
+    body {
+      cursor: url('https://cur.cursors-4u.net/nature/nat-2/nat146.cur'), auto;
+    }
+
+    /* 🌸 Floating Particles */
+    .particle {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall 6s linear infinite;
+      opacity: 0.8;
+      z-index: 9999;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* 🌸 Loading Screen */
+    #loading {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: var(--accent3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 99999;
+    }
+    #loading img {
+      width: 120px;
+      animation: spin 2s infinite linear;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    #loading h2 {
+      font-family: 'Fredoka One';
+      color: var(--accent2);
+      margin-top: 1rem;
+      animation: bounce 1.3s infinite;
+    }
+    @keyframes bounce {
+      50% { transform: translateY(-10px); }
+    }
+
+    /* 🌸 Header */
+    header {
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      text-align: center;
+      padding: 3rem 1rem;
+      color: #fff;
+      border-bottom-left-radius: 50px;
+      border-bottom-right-radius: 50px;
+      animation: slideDown 1.2s ease;
+      position: relative;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header h1 {
+      font-family: 'Fredoka One';
+      font-size: 2.8rem;
+    }
+
+    /* 🌸 Navigation */
+    nav {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      background: #ffffffaa;
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      color: #fff;
+      font-weight: bold;
+      backdrop-filter: blur(5px);
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background: #fff;
+      color: var(--accent2);
+      transform: scale(1.1);
+    }
+
+    /* 🌸 Sections */
+    section {
+      background: var(--card);
+      margin: 2.5rem auto;
+      padding: 2rem;
+      max-width: 980px;
+      border-radius: 25px;
+      border: 3px dashed var(--border);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.09);
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Fredoka One';
+      color: var(--accent2);
+      margin-bottom: 1rem;
+    }
+
+    .cute-card {
+      background: #ffffffaa;
+      padding: 1.3rem;
+      border-radius: 20px;
+      border-left: 6px solid var(--accent2);
+      margin: 1rem 0;
+      backdrop-filter: blur(4px);
+    }
+
+    /* 🌸 Profile Picture */
+    .profile-pic {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 6px solid var(--accent2);
+      object-fit: cover;
+    }
+
+    /* 🌸 Gallery Images */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      border-radius: 15px;
+      border: 3px solid var(--accent2);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .gallery-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* 🌸 Diary/Journals */
+    .diary-entry {
+      background: var(--accent3);
+      padding: 1rem;
+      border-radius: 15px;
+      border: 2px solid var(--accent2);
+      margin-bottom: 10px;
+    }
+
+    /* 🌸 Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: .9rem;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🌸 LOADING SCREEN -->
+  <div id="loading">
+    <img src="https://i.imgur.com/0Z8FQhK.png" alt="loading" />
+    <h2>Loading your magical world… ✨💗</h2>
+  </div>
+
+  <!-- 🌸 FLOATING PARTICLES -->
+  <script>
+    function spawnParticle() {
+      const el = document.createElement('div');
+      el.classList.add('particle');
+      el.textContent = Math.random() > 0.5 ? '💗' : '✨';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+    setInterval(spawnParticle, 500);
+  </script>
+
+  <!-- 🌸 HEADER -->
+  <header>
+    <button class="theme-btn" onclick="document.body.classList.toggle('dark')">Theme</button>
+    <h1>Alysa's Magical Kawaii Portfolio ✿</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#future">Future</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#diary">Diary</a>
+      <a href="#music">Music</a>
+    </nav>
+  </header>
+
+  <!-- 🌸 ABOUT SECTION -->
+  <section id="about">
+    <h2>About Me</h2>
+    <center><img src="profile.jpg" class="profile-pic" alt="Profile"></center>
+    <div class="cute-card" contenteditable="true">
+      Hello! I'm Alysa 💗 A Computer Engineering student who loves pastel aesthetics, coding, singing, and art. I love creating magical things and exploring new experiences.
+    </div>
+  </section>
+
+  <!-- 🌸 SKILLS -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="cute-card" contenteditable="true">
+      <ul>
+        <li>HTML, CSS, JS</li>
+        <li>UI/UX Design</li>
+        <li>Singing & Creative Art</li>
+        <li>Problem Solving</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 🌸 PROJECTS -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="cute-card" contenteditable="true">
+      Add your school projects, artworks, or personal creations here!
+    </div>
+  </section>
+
+  <!-- 🌸 FUTURE -->
+  <section id="future">
+    <h2>My Envisioned Self Plan ✨</h2>
+    <div class="cute-card" contenteditable="true">
+      Write your 5-year, 10-year, 20-year plans here…
+    </div>
+  </section>
+
+  <!-- 🌸 GALLERY -->
+  <section id="gallery">
+    <h2>My Gallery</h2>
+    <div class="gallery-grid">
+      <img src="img1.jpg" alt="Gallery Image">
+      <img src="img2.jpg" alt="Gallery Image">
+      <img src="img3.jpg" alt="Gallery Image">
+    </div>
+    <p>You can replace images with your own files!</p>
+  </section>
+
+  <!-- 🌸 DIARY -->
+  <section id="diary">
+    <h2>My Diary 📓</h2>
+    <div class="diary-entry" contenteditable="true">Write your thoughts here…</div>
+    <button onclick="addDiary()">Add Entry</button>
+  </section>
+
+  <script>
+    function addDiary() {
+      const box = document.createElement('div');
+      box.className = 'diary-entry';
+      box.contentEditable = true;
+      box.textContent = "New entry…";
+      document.querySelector('#diary').appendChild(box);
+    }
+  </script>
+
+  <!-- 🌸 MUSIC SECTION -->
+  <section id="music">
+    <h2>My Singing Tracks 🎤💗</h2>
+    <div class="cute-card">
+      <p>Upload your singing here!</p>
+      <audio controls>
+        <source src="mysong.mp3" type="audio/mp3">
+      </audio>
+    </div>
+  </section>
+
+  <!-- 🌸 FOOTER -->
+  <footer>
+    © 2025 Alysa ✨ Crafted with magic, love, and sparkles 💗
+  </footer>
+
+  <script>
+    window.onload = () => {
+      document.getElementById('loading').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
